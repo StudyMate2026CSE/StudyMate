@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMate - BEE MCQ</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #fff0f6;
+    color: #333;
+}
+.container {
+    max-width: 650px;
+    margin: 20px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+h1 {
+    text-align: center;
+    color: #d63384;
+}
+.subtitle {
+    text-align: center;
+    color: #777;
+}
+.progress {
+    height: 10px;
+    background: #f8d7e6;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #e75494;
+    transition: 0.3s;
+}
+.info {
+    display: flex;
+    justify-content: space-between;
+    color: #d63384;
+    font-weight: bold;
+}
+.question {
+    font-size: 19px;
+    font-weight: bold;
+    margin: 25px 0 18px;
+}
+.option {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 2px solid #f3c4d8;
+    border-radius: 10px;
+    background: white;
+    text-align: left;
+    font-size: 16px;
+    cursor: pointer;
+}
+.option:hover {
+    background: #fff0f6;
+}
+.option.selected {
+    background: #fce0ec;
+    border-color: #d63384;
+}
+.option.correct {
+    background: #d8f5df;
+    border-color: #239447;
+}
+.option.wrong {
+    background: #ffe0e0;
+    border-color: #d93025;
+}
+button.action {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #d63384;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+button.action:disabled {
+    background: #d9a6bd;
+    cursor: not-allowed;
+}
+#feedback {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 10px;
+    display: none;
+    line-height: 1.5;
+}
+#result {
+    text-align: center;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>StudyMate 💗</h1>
+    <p class="subtitle">Basic Electrical Engineering - MCQ Test</p>
+
+    <div id="quiz">
+        <div class="info">
+            <span id="unit">Unit 1</span>
+            <span id="counter">Question 1 / 30</span>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="question" id="question"></div>
+        <div id="options"></div>
+
+        <div id="feedback"></div>
+
+        <button class="action" id="checkBtn" onclick="checkAnswer()">
+            Check Answer
+        </button>
+
+        <button class="action" id="nextBtn" onclick="nextQuestion()" disabled>
+            Next Question
+        </button>
+    </div>
+
+    <div id="result">
+        <h2>Test Completed! 🎉</h2>
+        <h1 id="score"></h1>
+        <p id="message"></p>
+        <button class="action" onclick="restartQuiz()">Restart Test</button>
+    </div>
+</div>
+
+<script>
+const questions = [
+
+/* UNIT I - BASIC ELECTRICAL FUNDAMENTALS */
+
+{
+unit:"Unit I - Basic Electrical Fundamentals",
+q:"What is the SI unit of electric current?",
+o:["Volt","Ampere","Ohm","Watt"],
+a:1,
+e:"Ampere (A) is the SI unit of electric current."
+},
+{
+unit:"Unit I - Basic Electrical Fundamentals",
+q:"Which law states that current is directly proportional to voltage at constant temperature?",
+o:["Faraday's Law","Ohm's Law","Lenz's Law","Kirchhoff's Law"],
+a:1,
+e:"Ohm's Law is V = IR."
+},
+{
+unit:"Unit I - Basic Electrical Fundamentals",
+q:"What is the SI unit of electrical resistance?",
+o:["Watt","Ampere","Ohm","Volt"],
+a:2,
+e:"Resistance is measured in Ohms (Ω)."
+},
+{
+unit:"Unit I - Basic Electrical Fundamentals",
+q:"What is the formula for electrical power?",
+o:["P = VI","P = V/I","P = I/R","P = R/V"],
+a:0,
+e:"Electrical power is the product of voltage and current: P = VI."
+},
+{
+unit:"Unit I - Basic Electrical Fundamentals",
+q:"In a series circuit, which quantity remains the same through all components?",
+o:["Voltage","Current","Resistance","Power"],
+a:1,
+e:"The same current flows through all components in a series circuit."
+},
+
+/* UNIT II - ELECTRICAL MACHINES */
+
+{
+unit:"Unit II - Electrical Machines",
+q:"Which machine converts electrical energy into mechanical energy?",
+o:["Generator","Transformer","Electric Motor","Rectifier"],
+a:2,
+e:"An electric motor converts electrical energy into mechanical energy."
+},
+{
+unit:"Unit II - Electrical Machines",
+q:"Which machine converts mechanical energy into electrical energy?",
+o:["Motor","Generator","Transformer","Battery"],
+a:1,
+e:"A generator converts mechanical energy into electrical energy."
+},
+{
+unit:"Unit II - Electrical Machines",
+q:"A transformer works on which principle?",
+o:["Electromagnetic induction","Heating effect","Chemical effect","Photoelectric effect"],
+a:0,
+e:"A transformer works on the principle of mutual electromagnetic induction."
+},
+{
+unit:"Unit II - Electrical Machines",
+q:"Which type of current is generally used in a conventional transformer?",
+o:["DC only","AC","Both AC and DC equally","No current"],
+a:1,
+e:"A conventional transformer requires changing magnetic flux, so it operates with AC."
+},
+{
+unit:"Unit II - Electrical Machines",
+q:"What is the main function of a step-up transformer?",
+o:["Decrease voltage","Increase voltage","Convert AC into DC","Store electrical energy"],
+a:1,
+e:"A step-up transformer increases the AC voltage."
+},
+
+/* UNIT III - ELECTRICAL SAFETY AND PROTECTIVE DEVICES */
+
+{
+unit:"Unit III - Electrical Safety and Protective Devices",
+q:"Which device protects a circuit from excessive current?",
+o:["Switch","Fuse","Lamp","Socket"],
+a:1,
+e:"A fuse melts and breaks the circuit when excessive current flows."
+},
+{
+unit:"Unit III - Electrical Safety and Protective Devices",
+q:"What is the main purpose of earthing?",
+o:["Increase voltage","Prevent electric shock","Increase current","Reduce frequency"],
+a:1,
+e:"Earthing provides a safe path for fault current and helps reduce electric shock risk."
+},
+{
+unit:"Unit III - Electrical Safety and Protective Devices",
+q:"Which device can automatically disconnect a circuit during overload or short circuit?",
+o:["MCB","Bulb","Resistor","Capacitor"],
+a:0,
+e:"An MCB automatically trips when excessive current flows."
+},
+{
+unit:"Unit III - Electrical Safety and Protective Devices",
+q:"What should be done before working on an electrical circuit?",
+o:["Touch the wire","Switch off and isolate the supply","Pour water on it","Increase the voltage"],
+a:1,
+e:"The supply must be switched off and isolated before electrical work."
+},
+{
+unit:"Unit III - Electrical Safety and Protective Devices",
+q:"Which material is commonly used as an electrical insulator?",
+o:["Copper","Aluminium","Rubber","Iron"],
+a:2,
+e:"Rubber is an electrical insulating material."
+},
+
+/* UNIT IV - SPECIAL PURPOSE DIODES */
+
+{
+unit:"Unit IV - Special Purpose Diodes and Their Applications",
+q:"Which diode is commonly used for voltage regulation?",
+o:["LED","Zener diode","Photodiode","Varactor diode"],
+a:1,
+e:"A Zener diode is commonly used for voltage regulation."
+},
+{
+unit:"Unit IV - Special Purpose Diodes and Their Applications",
+q:"Which diode emits light when forward biased?",
+o:["Zener diode","LED","Photodiode","Tunnel diode"],
+a:1,
+e:"LED stands for Light Emitting Diode."
+},
+{
+unit:"Unit IV - Special Purpose Diodes and Their Applications",
+q:"Which diode is used to detect light?",
+o:["Photodiode","Zener diode","LED","Rectifier diode"],
+a:0,
+e:"A photodiode converts light into an electrical current."
+},
+{
+unit:"Unit IV - Special Purpose Diodes and Their Applications",
+q:"A solar cell converts which energy into electrical energy?",
+o:["Sound energy","Light energy","Heat energy only","Mechanical energy"],
+a:1,
+e:"A solar cell converts light energy into electrical energy."
+},
+{
+unit:"Unit IV - Special Purpose Diodes and Their Applications",
+q:"Which diode is used as a voltage-controlled capacitor?",
+o:["LED","Zener diode","Varactor diode","Photodiode"],
+a:2,
+e:"A varactor diode behaves like a voltage-controlled capacitor."
+},
+
+/* UNIT V - TRANSISTORS */
+
+{
+unit:"Unit V - Transistors",
+q:"How many terminals does a bipolar junction transistor (BJT) have?",
+o:["Two","Three","Four","Five"],
+a:1,
+e:"A BJT has three terminals: Emitter, Base and Collector."
+},
+{
+unit:"Unit V - Transistors",
+q:"Which are the three terminals of a BJT?",
+o:["Anode, Cathode, Gate","Source, Drain, Gate","Emitter, Base, Collector","Input, Output, Ground"],
+a:2,
+e:"The three BJT terminals are Emitter, Base and Collector."
+},
+{
+unit:"Unit V - Transistors",
+q:"Which type of transistor is formed by two PN junctions?",
+o:["BJT","JFET only","MOSFET only","Diode"],
+a:0,
+e:"A bipolar junction transistor consists of two PN junctions."
+},
+{
+unit:"Unit V - Transistors",
+q:"Which region of a transistor is generally thin and lightly doped?",
+o:["Emitter","Base","Collector","Heat sink"],
+a:1,
+e:"The base region is thin and lightly doped."
+},
+{
+unit:"Unit V - Transistors",
+q:"A transistor is commonly used as an amplifier and a ____.",
+o:["Switch","Battery","Fuse","Transformer"],
+a:0,
+e:"A transistor can work as an amplifier and as an electronic switch."
+},
+
+/* UNIT VI - SENSORS AND TRANSDUCERS */
+
+{
+unit:"Unit VI - Sensors and Transducers",
+q:"What is the main function of a sensor?",
+o:["To store energy","To detect a physical quantity","To generate fuel","To stop all current"],
+a:1,
+e:"A sensor detects a physical quantity such as temperature, light or pressure."
+},
+{
+unit:"Unit VI - Sensors and Transducers",
+q:"Which sensor is commonly used to detect light intensity?",
+o:["LDR","Thermistor","Thermocouple","Strain gauge"],
+a:0,
+e:"An LDR changes its resistance according to the light falling on it."
+},
+{
+unit:"Unit VI - Sensors and Transducers",
+q:"Which sensor is used to measure temperature?",
+o:["LDR","Thermistor","Microphone","Photodiode"],
+a:1,
+e:"A thermistor changes its resistance with temperature."
+},
+{
+unit:"Unit VI - Sensors and Transducers",
+q:"A transducer converts one form of ____ into another.",
+o:["Energy","Resistance only","Voltage only","Frequency only"],
+a:0,
+e:"A transducer converts energy or a physical quantity from one form into another."
+},
+{
+unit:"Unit VI - Sensors and Transducers",
+q:"Which device converts sound waves into electrical signals?",
+o:["Microphone","Loudspeaker","LDR","Fuse"],
+a:0,
+e:"A microphone converts sound energy into electrical signals."
+}
+
+];
+
+let current = 0;
+let selected = null;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+    selected = null;
+    answered = false;
+
+    const q = questions[current];
+
+    document.getElementById("unit").textContent = q.unit;
+    document.getElementById("counter").textContent =
+        "Question " + (current + 1) + " / " + questions.length;
+
+    document.getElementById("progressBar").style.width =
+        ((current + 1) / questions.length * 100) + "%";
+
+    document.getElementById("question").textContent =
+        (current + 1) + ". " + q.q;
+
+    document.getElementById("feedback").style.display = "none";
+    document.getElementById("checkBtn").disabled = false;
+    document.getElementById("nextBtn").disabled = true;
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.o.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = String.fromCharCode(65 + index) + ". " + option;
+
+        btn.onclick = function() {
+            if (answered) return;
+
+            selected = index;
+
+            document.querySelectorAll(".option").forEach(b => {
+                b.classList.remove("selected");
+            });
+
+            btn.classList.add("selected");
+        };
+
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer() {
+    if (selected === null) {
+        alert("Please select an option first!");
+        return;
+    }
+
+    if (answered) return;
+    answered = true;
+
+    const q = questions[current];
+    const buttons = document.querySelectorAll(".option");
+
+    buttons.forEach((btn, index) => {
+        btn.disabled = true;
+
+        if (index === q.a) {
+            btn.classList.add("correct");
+        }
+
+        if (index === selected && selected !== q.a) {
+            btn.classList.add("wrong");
+        }
+    });
+
+    const feedback = document.getElementById("feedback");
+    feedback.style.display = "block";
+
+    if (selected === q.a) {
+        score++;
+        feedback.style.background = "#d8f5df";
+        feedback.style.color = "#176b32";
+        feedback.innerHTML = "<b>Correct Answer! ✓</b><br>" + q.e;
+    } else {
+        feedback.style.background = "#ffe0e0";
+        feedback.style.color = "#9b2222";
+        feedback.innerHTML =
+            "<b>Incorrect Answer.</b><br>Correct answer: " +
+            q.o[q.a] + "<br>" + q.e;
+    }
+
+    document.getElementById("checkBtn").disabled = true;
+    document.getElementById("nextBtn").disabled = false;
+
+    if (current === questions.length - 1) {
+        document.getElementById("nextBtn").textContent = "Show Result";
+    }
+}
+
+function nextQuestion() {
+    if (!answered) return;
+
+    if (current < questions.length - 1) {
+        current++;
+        document.getElementById("nextBtn").textContent = "Next Question";
+        loadQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("score").textContent =
+        score + " / " + questions.length;
+
+    document.getElementById("message").textContent =
+        score >= 25 ? "Excellent work! 💗" :
+        score >= 15 ? "Good job! Keep practising." :
+        "Keep learning and try again!";
+}
+
+function restartQuiz() {
+    current = 0;
+    score = 0;
+    selected = null;
+
+    document.getElementById("quiz").style.display = "block";
+    document.getElementById("result").style.display = "none";
+    loadQuestion();
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

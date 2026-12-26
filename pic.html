@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMate - PIC MCQ</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:Arial,sans-serif;background:#fff0f6;color:#333}
+.container{max-width:650px;margin:20px auto;background:white;padding:25px;border-radius:18px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+h1{text-align:center;color:#d63384}
+.subtitle{text-align:center;color:#777}
+.info{display:flex;justify-content:space-between;gap:10px;color:#d63384;font-weight:bold;font-size:14px}
+.progress{height:10px;background:#f8d7e6;border-radius:10px;overflow:hidden;margin:20px 0}
+.progress-bar{height:100%;width:0%;background:#e75494;transition:.3s}
+.question{font-size:19px;font-weight:bold;margin:25px 0 18px}
+.option{display:block;width:100%;padding:13px;margin:10px 0;border:2px solid #f3c4d8;border-radius:10px;background:white;text-align:left;font-size:16px;cursor:pointer}
+.option:hover{background:#fff0f6}
+.option.selected{background:#fce0ec;border-color:#d63384}
+.option.correct{background:#d8f5df;border-color:#239447}
+.option.wrong{background:#ffe0e0;border-color:#d93025}
+.action{width:100%;padding:13px;margin-top:15px;border:none;border-radius:10px;background:#d63384;color:white;font-size:17px;cursor:pointer}
+.action:disabled{background:#d9a6bd;cursor:not-allowed}
+#feedback{margin-top:18px;padding:12px;border-radius:10px;display:none;line-height:1.5}
+#result{text-align:center;display:none}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>StudyMate 💗</h1>
+<p class="subtitle">Programming in C - MCQ Test</p>
+
+<div id="quiz">
+<div class="info">
+<span id="unit">C Programming Basics</span>
+<span id="counter">Question 1 / 30</span>
+</div>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="question" id="question"></div>
+<div id="options"></div>
+<div id="feedback"></div>
+
+<button class="action" id="checkBtn" onclick="checkAnswer()">Check Answer</button>
+<button class="action" id="nextBtn" onclick="nextQuestion()" disabled>Next Question</button>
+</div>
+
+<div id="result">
+<h2>Test Completed! 🎉</h2>
+<h1 id="score"></h1>
+<p id="message"></p>
+<button class="action" onclick="restartQuiz()">Restart Test</button>
+</div>
+
+</div>
+
+<script>
+const questions = [
+
+/* C PROGRAMMING BASICS */
+
+{
+unit:"C Programming Basics",
+q:"Who developed the C programming language?",
+o:["James Gosling","Dennis Ritchie","Bjarne Stroustrup","Guido van Rossum"],
+a:1,
+e:"Dennis Ritchie developed the C programming language at Bell Labs."
+},
+{
+unit:"C Programming Basics",
+q:"C language is mainly classified as a:",
+o:["Markup language","Procedural programming language","Database language","Machine language"],
+a:1,
+e:"C is a general-purpose procedural programming language."
+},
+{
+unit:"C Programming Basics",
+q:"Which extension is commonly used for a C source file?",
+o:[".cpp",".html",".c",".java"],
+a:2,
+e:"C source files commonly use the .c extension."
+},
+{
+unit:"C Programming Basics",
+q:"Which function is the usual starting point of a C program?",
+o:["start()","main()","printf()","begin()"],
+a:1,
+e:"Program execution normally begins from the main() function."
+},
+{
+unit:"C Programming Basics",
+q:"Which header file is required for using printf() and scanf()?",
+o:["math.h","string.h","stdio.h","stdlib.h"],
+a:2,
+e:"stdio.h provides standard input and output functions such as printf() and scanf()."
+},
+{
+unit:"C Programming Basics",
+q:"Which symbol is generally used to end a C statement?",
+o:[":",";","!",","],
+a:1,
+e:"A semicolon (;) terminates most C statements."
+},
+
+/* DATA TYPES AND OPERATORS */
+
+{
+unit:"Data Types and Operators",
+q:"Which data type is commonly used to store an integer?",
+o:["int","char","float","void"],
+a:0,
+e:"The int data type is used to store integer values."
+},
+{
+unit:"Data Types and Operators",
+q:"Which data type is used to store a single character?",
+o:["int","float","char","double"],
+a:2,
+e:"The char data type is used to store a character."
+},
+{
+unit:"Data Types and Operators",
+q:"Which format specifier is commonly used with printf() to display an integer?",
+o:["%f","%c","%d","%s"],
+a:2,
+e:"%d is commonly used to display an integer value."
+},
+{
+unit:"Data Types and Operators",
+q:"Which operator is used to find the remainder?",
+o:["/","%","*","+ "],
+a:1,
+e:"The modulus operator (%) gives the remainder of integer division."
+},
+{
+unit:"Data Types and Operators",
+q:"What is the value of 10 / 3 in integer arithmetic in C?",
+o:["3.33","3","4","1"],
+a:1,
+e:"When both operands are integers, the fractional part is discarded, so the result is 3."
+},
+{
+unit:"Data Types and Operators",
+q:"Which operator checks whether two values are equal?",
+o:["=","==","!=","<="],
+a:1,
+e:"The == operator checks equality. The = operator assigns a value."
+},
+
+/* DECISION MAKING AND LOOPS */
+
+{
+unit:"Decision Making and Loops",
+q:"Which statement is used for decision making in C?",
+o:["if","printf","include","return only"],
+a:0,
+e:"The if statement executes a block when its condition is true."
+},
+{
+unit:"Decision Making and Loops",
+q:"Which statement is used to select one option from multiple cases?",
+o:["for","switch","while","break"],
+a:1,
+e:"The switch statement selects a case based on an expression."
+},
+{
+unit:"Decision Making and Loops",
+q:"Which loop is generally suitable when the number of iterations is known?",
+o:["for","while","do-while","goto"],
+a:0,
+e:"A for loop is commonly used when the number of iterations is known."
+},
+{
+unit:"Decision Making and Loops",
+q:"Which loop executes its body at least once?",
+o:["for","while","do-while","None"],
+a:2,
+e:"A do-while loop checks its condition after executing the loop body."
+},
+{
+unit:"Decision Making and Loops",
+q:"Which statement terminates a loop immediately?",
+o:["continue","break","printf","case"],
+a:1,
+e:"The break statement immediately terminates the nearest loop or switch."
+},
+{
+unit:"Decision Making and Loops",
+q:"Which statement skips the remaining statements in the current loop iteration?",
+o:["break","return","continue","switch"],
+a:2,
+e:"The continue statement skips to the next loop iteration."
+},
+
+/* ARRAYS AND STRINGS */
+
+{
+unit:"Arrays and Strings",
+q:"What is an array in C?",
+o:["Collection of elements of the same data type","Collection of different programs","A single operator","A type of loop"],
+a:0,
+e:"An array stores multiple elements of the same data type."
+},
+{
+unit:"Arrays and Strings",
+q:"What is the index of the first element of an array in C?",
+o:["1","-1","0","2"],
+a:2,
+e:"C arrays use zero-based indexing, so the first element has index 0."
+},
+{
+unit:"Arrays and Strings",
+q:"How can the third element of an array named a be accessed?",
+o:["a[0]","a[1]","a[2]","a[3]"],
+a:2,
+e:"The third element is accessed using index 2 because array indexing starts at 0."
+},
+{
+unit:"Arrays and Strings",
+q:"Which character marks the end of a C string?",
+o:["\\n","\\0","\\t","\\b"],
+a:1,
+e:"The null character \\0 marks the end of a C string."
+},
+{
+unit:"Arrays and Strings",
+q:"Which header file contains common string handling functions?",
+o:["stdio.h","math.h","string.h","ctype.h"],
+a:2,
+e:"string.h contains functions such as strlen(), strcpy() and strcmp()."
+},
+{
+unit:"Arrays and Strings",
+q:"Which function returns the length of a string, excluding the null character?",
+o:["strcpy()","strlen()","strcmp()","strcat()"],
+a:1,
+e:"strlen() returns the number of characters before the terminating null character."
+},
+
+/* FUNCTIONS AND POINTERS */
+
+{
+unit:"Functions and Pointers",
+q:"What is a function in C?",
+o:["A named block of code that performs a task","A data type only","A header file","A loop only"],
+a:0,
+e:"A function is a reusable block of code designed to perform a particular task."
+},
+{
+unit:"Functions and Pointers",
+q:"Which keyword is used when a function does not return a value?",
+o:["int","char","void","float"],
+a:2,
+e:"The void return type indicates that a function does not return a value."
+},
+{
+unit:"Functions and Pointers",
+q:"What is recursion in C?",
+o:["A function calling itself","A loop without condition","A variable declaration","A type of array"],
+a:0,
+e:"Recursion occurs when a function calls itself."
+},
+{
+unit:"Functions and Pointers",
+q:"What does a pointer store?",
+o:["A character only","An address of a variable","A complete program","A keyword"],
+a:1,
+e:"A pointer stores the memory address of another object."
+},
+{
+unit:"Functions and Pointers",
+q:"Which operator is used to get the address of a variable?",
+o:["*","&","%","#"],
+a:1,
+e:"The address-of operator (&) returns the address of a variable."
+},
+{
+unit:"Functions and Pointers",
+q:"Which operator is used to access the value stored at the address held by a pointer?",
+o:["&","*","%","!"],
+a:1,
+e:"The dereference operator (*) accesses the value at the address stored in a pointer."
+}
+
+];
+
+let current = 0;
+let selected = null;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+    selected = null;
+    answered = false;
+
+    const q = questions[current];
+
+    document.getElementById("unit").textContent = q.unit;
+    document.getElementById("counter").textContent =
+        "Question " + (current + 1) + " / " + questions.length;
+
+    document.getElementById("progressBar").style.width =
+        ((current + 1) / questions.length * 100) + "%";
+
+    document.getElementById("question").textContent =
+        (current + 1) + ". " + q.q;
+
+    document.getElementById("feedback").style.display = "none";
+    document.getElementById("checkBtn").disabled = false;
+    document.getElementById("nextBtn").disabled = true;
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.o.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = String.fromCharCode(65 + index) + ". " + option;
+
+        btn.onclick = function() {
+            if (answered) return;
+
+            selected = index;
+
+            document.querySelectorAll(".option").forEach(b => {
+                b.classList.remove("selected");
+            });
+
+            btn.classList.add("selected");
+        };
+
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer() {
+    if (selected === null) {
+        alert("Please select an option first!");
+        return;
+    }
+
+    if (answered) return;
+    answered = true;
+
+    const q = questions[current];
+    const buttons = document.querySelectorAll(".option");
+
+    buttons.forEach((btn, index) => {
+        btn.disabled = true;
+
+        if (index === q.a) {
+            btn.classList.add("correct");
+        }
+
+        if (index === selected && selected !== q.a) {
+            btn.classList.add("wrong");
+        }
+    });
+
+    const feedback = document.getElementById("feedback");
+    feedback.style.display = "block";
+
+    if (selected === q.a) {
+        score++;
+        feedback.style.background = "#d8f5df";
+        feedback.style.color = "#176b32";
+        feedback.innerHTML = "<b>Correct Answer! ✓</b><br>" + q.e;
+    } else {
+        feedback.style.background = "#ffe0e0";
+        feedback.style.color = "#9b2222";
+        feedback.innerHTML =
+            "<b>Incorrect Answer.</b><br>Correct answer: " +
+            q.o[q.a] + "<br>" + q.e;
+    }
+
+    document.getElementById("checkBtn").disabled = true;
+    document.getElementById("nextBtn").disabled = false;
+
+    if (current === questions.length - 1) {
+        document.getElementById("nextBtn").textContent = "Show Result";
+    }
+}
+
+function nextQuestion() {
+    if (!answered) return;
+
+    if (current < questions.length - 1) {
+        current++;
+        document.getElementById("nextBtn").textContent = "Next Question";
+        loadQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("score").textContent =
+        score + " / " + questions.length;
+
+    document.getElementById("message").textContent =
+        score >= 25 ? "Excellent work! 💗" :
+        score >= 15 ? "Good job! Keep practising." :
+        "Keep learning and try again!";
+}
+
+function restartQuiz() {
+    current = 0;
+    score = 0;
+    selected = null;
+
+    document.getElementById("quiz").style.display = "block";
+    document.getElementById("result").style.display = "none";
+
+    loadQuestion();
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

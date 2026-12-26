@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Applied Mathematics MCQ - StudyMate</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff0f6;color:#333;padding:16px}
+.container{max-width:700px;margin:20px auto;background:white;padding:22px;border-radius:18px;box-shadow:0 4px 15px #e8b7cd}
+h1{text-align:center;color:#d63384}
+.subtitle{text-align:center;color:#777}
+.progress{background:#f8d7e7;height:10px;border-radius:10px;margin:18px 0}
+#bar{height:10px;width:0;background:#d63384;border-radius:10px}
+.unit{color:#d63384;font-weight:bold}
+.question{font-size:19px;font-weight:bold;margin:18px 0}
+.option{display:block;padding:13px;margin:10px 0;border:2px solid #f2c5d9;border-radius:10px;cursor:pointer}
+.option input{margin-right:9px}
+.option:has(input:checked){background:#ffe3ef;border-color:#d63384}
+button{border:0;background:#d63384;color:white;padding:12px 22px;border-radius:9px;font-size:16px;cursor:pointer;margin:8px 5px 0 0}
+button:disabled{background:#c9a6b5;cursor:not-allowed}
+#feedback{padding:13px;border-radius:10px;margin-top:15px;display:none;line-height:1.5}
+#score{text-align:center;font-size:20px;font-weight:bold;color:#d63384}
+.small{text-align:center;color:#777;font-size:14px}
+</style>
+</head>
+<body>
+  <div style="text-align:center;padding:15px;">
+<a href="index.html" style="background:#e91e63;color:white;padding:12px 25px;border-radius:25px;text-decoration:none;display:inline-block;">
+🏠 Back to Home
+</a>
+  </div>
+<div class="container">
+<h1>📘 StudyMate</h1>
+<p class="subtitle">Applied Mathematics – 312301</p>
+<div class="progress"><div id="bar"></div></div>
+<p class="small" id="count"></p>
+<p class="unit" id="unit"></p>
+<div class="question" id="question"></div>
+<div id="options"></div>
+<div id="feedback"></div>
+<button id="check" onclick="checkAnswer()">Check Answer</button>
+<button id="next" onclick="nextQuestion()" disabled>Next Question</button>
+<p id="score"></p>
+</div>
+
+<script>
+const questions = [
+{u:"Unit I – Indefinite Integration",q:"∫ x³ dx = ?",o:["x⁴/4 + C","3x² + C","x⁴ + C","x³/3 + C"],a:0,e:"Power rule: ∫xⁿ dx = xⁿ⁺¹/(n+1) + C. म्हणून उत्तर x⁴/4 + C."},
+{u:"Unit I – Indefinite Integration",q:"∫ cos x dx = ?",o:["−sin x + C","sin x + C","cos x + C","−cos x + C"],a:1,e:"sin x चे differentiation cos x आहे. म्हणून ∫cos x dx = sin x + C."},
+{u:"Unit I – Indefinite Integration",q:"∫ (1/x) dx = ?",o:["x + C","1/x² + C","ln|x| + C","eˣ + C"],a:2,e:"1/x चे integration ln|x| + C असते."},
+{u:"Unit I – Indefinite Integration",q:"∫ [2x/(x² + 1)] dx = ?",o:["2ln(x²+1) + C","ln|x| + C","x² + 1 + C","ln(x²+1) + C"],a:3,e:"Substitution: t = x² + 1, dt = 2x dx. त्यामुळे उत्तर ln(x²+1) + C."},
+{u:"Unit I – Indefinite Integration",q:"∫ x eˣ dx = ?",o:["eˣ(x − 1) + C","xeˣ + C","eˣ(x + 1) + C","x²eˣ + C"],a:0,e:"Integration by parts वापरल्यास ∫xeˣdx = xeˣ − ∫eˣdx = eˣ(x−1) + C."},
+{u:"Unit I – Indefinite Integration",q:"∫ [1/(x(x+1))] dx = ?",o:["ln|x(x+1)| + C","ln|x| + ln|x+1| + C","ln|x| − ln|x+1| + C","1/(x+1) + C"],a:2,e:"Partial fractions: 1/[x(x+1)] = 1/x − 1/(x+1). Integration केल्यास ln|x| − ln|x+1| + C."},
+
+{u:"Unit II – Definite Integration",q:"∫₀² x dx = ?",o:["1","2","3","4"],a:1,e:"∫x dx = x²/2. Limits लावल्यास (4/2) − 0 = 2."},
+{u:"Unit II – Definite Integration",q:"∫₀π sin x dx = ?",o:["0","1","2","π"],a:2,e:"Integration = −cos x. Limits लावल्यास −cosπ − (−cos0) = 1 + 1 = 2."},
+{u:"Unit II – Definite Integration",q:"∫₁ᵉ (1/x) dx = ?",o:["e","0","2","1"],a:3,e:"Integration = ln|x|. ln e − ln 1 = 1 − 0 = 1."},
+{u:"Unit II – Definite Integration",q:"∫₀¹ 3x² dx = ?",o:["1","2","3","0"],a:0,e:"Integration = x³. Limits लावल्यास 1³ − 0³ = 1."},
+{u:"Unit II – Definite Integration",q:"Definite integral मध्ये limits उलट केल्यास काय होते?",o:["उत्तर दुप्पट होते","उत्तराचे चिन्ह बदलते","उत्तर शून्य होते","उत्तर बदलत नाही"],a:1,e:"∫ₐᵇ f(x)dx = −∫ᵇₐ f(x)dx. Limits उलटल्यावर चिन्ह बदलते."},
+{u:"Unit II – Definite Integration",q:"∫₀² (2x + 1) dx = ?",o:["4","5","6","7"],a:2,e:"Integration = x² + x. Limits लावल्यास (4+2) − 0 = 6."},
+
+{u:"Unit III – Differential Equation",q:"d²y/dx² + (dy/dx)³ = 0 या समीकरणाचा order किती?",o:["1","3","0","2"],a:3,e:"सर्वात उच्च derivative d²y/dx² आहे. त्यामुळे order = 2."},
+{u:"Unit III – Differential Equation",q:"dy/dx = 3x² असल्यास y = ?",o:["x³ + C","3x + C","6x + C","x² + C"],a:0,e:"दोन्ही बाजू integrate केल्यास y = 3∫x²dx = x³ + C."},
+{u:"Unit III – Differential Equation",q:"dy/dx = y या differential equation चे general solution कोणते?",o:["y = Cx","y = Ceˣ","y = C + eˣ","y = Cx²"],a:1,e:"dy/y = dx. Integration केल्यास ln|y| = x + C, म्हणजे y = Ceˣ."},
+{u:"Unit III – Differential Equation",q:"dy/dx = 2y या समीकरणाचे solution कोणते?",o:["y = Ceˣ","y = Cx²","y = Ce²ˣ","y = C + 2x"],a:2,e:"dy/y = 2dx. Integration केल्यास ln|y| = 2x + C, म्हणजे y = Ce²ˣ."},
+{u:"Unit III – Differential Equation",q:"Exact differential equation साठी योग्य condition कोणती?",o:["M = N","Mₓ = Nᵧ","M + N = 0","∂M/∂y = ∂N/∂x"],a:3,e:"M dx + N dy = 0 हे exact असण्यासाठी ∂M/∂y = ∂N/∂x ही condition असते."},
+{u:"Unit III – Differential Equation",q:"dy/dx + y = eˣ या linear differential equation चा integrating factor कोणता?",o:["eˣ","e⁻ˣ","x","1/x"],a:0,e:"dy/dx + Py = Q मध्ये P = 1. Integrating factor = e^(∫1 dx) = eˣ."},
+
+{u:"Unit IV – Numerical Methods",q:"Bisection method मध्ये सुरुवातीला कोणती अट आवश्यक असते?",o:["f(a) = f(b)","f(a) आणि f(b) यांची चिन्हे विरुद्ध असतात","f(a) = 0 असणे आवश्यक","a = b असणे आवश्यक"],a:1,e:"Bisection method साठी interval च्या दोन टोकांवर function ची चिन्हे विरुद्ध असणे आवश्यक असते."},
+{u:"Unit IV – Numerical Methods",q:"Newton–Raphson method चे योग्य formula कोणते?",o:["xₙ₊₁ = xₙ + f(xₙ)","xₙ₊₁ = f(xₙ)/f'(xₙ)","xₙ₊₁ = xₙ − f(xₙ)/f'(xₙ)","xₙ₊₁ = xₙ × f'(xₙ)"],a:2,e:"Newton–Raphson iteration formula: xₙ₊₁ = xₙ − f(xₙ)/f'(xₙ)."},
+{u:"Unit IV – Numerical Methods",q:"Regula Falsi method कोणत्या संकल्पनेवर आधारित आहे?",o:["Integration","Differentiation","Matrix multiplication","Secant line"],a:3,e:"Regula Falsi ही false-position method आहे. ती interval मधील secant line च्या x-axis वरील intersection वापरते."},
+{u:"Unit IV – Numerical Methods",q:"Gauss-Seidel method मध्ये पुढील गणनेसाठी कोणती values वापरतात?",o:["त्याच iteration मधील नवीन मिळालेल्या values","फक्त सुरुवातीच्या values","फक्त मागील iteration मधील values","कोणतीही values नाही"],a:0,e:"Gauss-Seidel method मध्ये प्रत्येक नवीन value मिळाल्यावर ती लगेच पुढील गणनेत वापरतात."},
+{u:"Unit IV – Numerical Methods",q:"Jacobi method मध्ये एका iteration मध्ये कोणत्या values वापरतात?",o:["नवीन values लगेच","मागील iteration मधील values","फक्त शून्य values","फक्त अंतिम values"],a:1,e:"Jacobi method मध्ये एका iteration मधील सर्व गणना मागील iteration च्या values वापरून केली जाते."},
+{u:"Unit IV – Numerical Methods",q:"Bakhshali iterative method या syllabus मध्ये कशासाठी वापरली आहे?",o:["घनफळ काढण्यासाठी","Integration करण्यासाठी","अंदाजे square root शोधण्यासाठी","Probability काढण्यासाठी"],a:2,e:"Unit IV नुसार Bakhshali iterative method चा उपयोग approximate square root शोधण्यासाठी होतो."},
+
+{u:"Unit V – Probability Distribution",q:"Binomial distribution चे probability formula कोणते?",o:["e⁻λ λˣ/x!","np","μ + σ","ⁿCᵣ pʳ qⁿ⁻ʳ"],a:3,e:"Binomial distribution: P(X=r) = ⁿCᵣ pʳ qⁿ⁻ʳ, येथे q = 1−p."},
+{u:"Unit V – Probability Distribution",q:"Binomial distribution चा mean किती असतो?",o:["np","nq","pq","n+p"],a:0,e:"Binomial distribution चा mean = np."},
+{u:"Unit V – Probability Distribution",q:"Poisson distribution चे योग्य formula कोणते?",o:["ⁿCᵣpʳqⁿ⁻ʳ","e⁻λ λˣ/x!","np","x²"],a:1,e:"Poisson distribution मध्ये P(X=x) = e⁻λ λˣ/x!."},
+{u:"Unit V – Probability Distribution",q:"Poisson distribution चा mean आणि variance यांच्यातील संबंध कोणता?",o:["Mean = 0","Variance = 0","Mean = Variance = λ","Mean = 2 × Variance"],a:2,e:"Poisson distribution मध्ये mean = λ आणि variance = λ असते."},
+{u:"Unit V – Probability Distribution",q:"Normal distribution चा curve कसा असतो?",o:["सरळ रेषा","त्रिकोणी","आयताकृती","घंटाकृती (Bell-shaped)"],a:3,e:"Normal distribution चा graph symmetric bell-shaped curve असतो."},
+{u:"Unit V – Probability Distribution",q:"Standard normal distribution मध्ये mean आणि standard deviation किती असतात?",o:["Mean = 0, SD = 1","Mean = 1, SD = 0","Mean = 1, SD = 1","Mean = 0, SD = 0"],a:0,e:"Standard normal distribution मध्ये mean 0 आणि standard deviation 1 असतो."}
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion(){
+ const q = questions[current];
+ document.getElementById("unit").textContent = q.u;
+ document.getElementById("question").textContent = (current+1)+". "+q.q;
+ document.getElementById("count").textContent = "Question "+(current+1)+" of "+questions.length;
+ document.getElementById("bar").style.width = (current/questions.length*100)+"%";
+ document.getElementById("options").innerHTML = q.o.map((op,i)=>
+  `<label class="option"><input type="radio" name="answer" value="${i}"> ${String.fromCharCode(65+i)}. ${op}</label>`
+ ).join("");
+ document.getElementById("feedback").style.display="none";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("check").disabled=false;
+ document.getElementById("next").disabled=true;
+ document.getElementById("next").textContent = current===questions.length-1 ? "See Result" : "Next Question";
+ answered=false;
+}
+
+function checkAnswer(){
+ if(answered) return;
+ const selected=document.querySelector('input[name="answer"]:checked');
+ if(!selected){
+  alert("Please select an option!");
+  return;
+ }
+ const q=questions[current];
+ const chosen=Number(selected.value);
+ const fb=document.getElementById("feedback");
+ if(chosen===q.a){
+  score++;
+  fb.style.background="#d9f7e8";
+  fb.style.color="#176b3a";
+  fb.textContent="Correct Answer! ✓ "+q.e;
+ }else{
+  fb.style.background="#ffe0e6";
+  fb.style.color="#a51d3d";
+  fb.textContent="Incorrect. Correct answer: "+String.fromCharCode(65+q.a)+". "+q.o[q.a]+". "+q.e;
+ }
+ fb.style.display="block";
+ document.getElementById("check").disabled=true;
+ document.getElementById("next").disabled=false;
+ answered=true;
+}
+
+function nextQuestion(){
+ if(current<questions.length-1){
+  current++;
+  showQuestion();
+ }else{
+  showResult();
+ }
+}
+
+function showResult(){
+ document.getElementById("bar").style.width="100%";
+ document.getElementById("unit").textContent="Quiz Completed!";
+ document.getElementById("question").textContent="Your Final Result";
+ document.getElementById("options").innerHTML="";
+ document.getElementById("feedback").style.display="none";
+ document.getElementById("count").textContent="All 30 questions completed.";
+ document.getElementById("score").textContent="Your Score: "+score+" / "+questions.length;
+ document.getElementById("check").style.display="none";
+ document.getElementById("next").textContent="Restart Quiz";
+ document.getElementById("next").disabled=false;
+ document.getElementById("next").onclick=restartQuiz;
+}
+
+function restartQuiz(){
+ current=0;
+ score=0;
+ document.getElementById("score").textContent="";
+ document.getElementById("check").style.display="inline-block";
+ document.getElementById("next").onclick=nextQuestion;
+ showQuestion();
+}
+
+showQuestion();
+</script>
+</body>
+</html>

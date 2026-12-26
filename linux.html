@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMate - Linux MCQ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:Arial,sans-serif;background:#fff0f6;color:#333}
+.container{max-width:650px;margin:20px auto;background:white;padding:25px;border-radius:18px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+h1{text-align:center;color:#d63384}
+.subtitle{text-align:center;color:#777}
+.info{display:flex;justify-content:space-between;gap:10px;color:#d63384;font-weight:bold;font-size:14px}
+.progress{height:10px;background:#f8d7e6;border-radius:10px;overflow:hidden;margin:20px 0}
+.progress-bar{height:100%;width:0%;background:#e75494;transition:.3s}
+.question{font-size:19px;font-weight:bold;margin:25px 0 18px}
+.option{display:block;width:100%;padding:13px;margin:10px 0;border:2px solid #f3c4d8;border-radius:10px;background:white;text-align:left;font-size:16px;cursor:pointer}
+.option:hover{background:#fff0f6}
+.option.selected{background:#fce0ec;border-color:#d63384}
+.option.correct{background:#d8f5df;border-color:#239447}
+.option.wrong{background:#ffe0e0;border-color:#d93025}
+.action{width:100%;padding:13px;margin-top:15px;border:none;border-radius:10px;background:#d63384;color:white;font-size:17px;cursor:pointer}
+.action:disabled{background:#d9a6bd;cursor:not-allowed}
+#feedback{margin-top:18px;padding:12px;border-radius:10px;display:none;line-height:1.5}
+#result{text-align:center;display:none}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>StudyMate 💗</h1>
+<p class="subtitle">Linux - MCQ Test</p>
+
+<div id="quiz">
+<div class="info">
+<span id="unit">Unit I</span>
+<span id="counter">Question 1 / 30</span>
+</div>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="question" id="question"></div>
+<div id="options"></div>
+<div id="feedback"></div>
+
+<button class="action" id="checkBtn" onclick="checkAnswer()">Check Answer</button>
+<button class="action" id="nextBtn" onclick="nextQuestion()" disabled>Next Question</button>
+</div>
+
+<div id="result">
+<h2>Test Completed! 🎉</h2>
+<h1 id="score"></h1>
+<p id="message"></p>
+<button class="action" onclick="restartQuiz()">Restart Test</button>
+</div>
+</div>
+
+<script>
+const questions = [
+
+/* UNIT I - INTRODUCTION TO LINUX OPERATING SYSTEM */
+
+{
+unit:"Unit I - Introduction to Linux",
+q:"Linux is an example of which type of software?",
+o:["Operating System","Word Processor","Web Browser","Database"],
+a:0,
+e:"Linux is an open-source operating system."
+},
+{
+unit:"Unit I - Introduction to Linux",
+q:"Who originally created the Linux kernel?",
+o:["Bill Gates","Linus Torvalds","Steve Jobs","Dennis Ritchie"],
+a:1,
+e:"Linus Torvalds originally created the Linux kernel."
+},
+{
+unit:"Unit I - Introduction to Linux",
+q:"Which of the following is a Linux shell?",
+o:["Bourne Shell (sh)","MS Word","Paint","Notepad"],
+a:0,
+e:"The Bourne shell (sh) is one of the traditional Unix/Linux shells."
+},
+{
+unit:"Unit I - Introduction to Linux",
+q:"Which command-line interpreter is known as Korn Shell?",
+o:["bash","csh","ksh","sh"],
+a:2,
+e:"ksh is the command used for Korn Shell."
+},
+{
+unit:"Unit I - Introduction to Linux",
+q:"Which file system is commonly associated with Linux?",
+o:["NTFS","ext4","FAT32 only","HFS+"],
+a:1,
+e:"ext4 is a commonly used Linux file system."
+},
+{
+unit:"Unit I - Introduction to Linux",
+q:"Which of the following is a Linux distribution?",
+o:["Ubuntu","MS Paint","PowerPoint","Notepad"],
+a:0,
+e:"Ubuntu is a Linux distribution."
+},
+
+/* UNIT II - GENERAL PURPOSE UTILITIES */
+
+{
+unit:"Unit II - General Purpose Utilities",
+q:"Which command displays the system date?",
+o:["cal","date","echo","who"],
+a:1,
+e:"The date command displays the current system date and time."
+},
+{
+unit:"Unit II - General Purpose Utilities",
+q:"Which command displays a calendar?",
+o:["cal","pwd","passwd","tty"],
+a:0,
+e:"The cal command displays a calendar."
+},
+{
+unit:"Unit II - General Purpose Utilities",
+q:"Which command displays a message on the terminal?",
+o:["echo","who","uname","stty"],
+a:0,
+e:"The echo command displays text or messages on the terminal."
+},
+{
+unit:"Unit II - General Purpose Utilities",
+q:"Which command is used to change a user's password?",
+o:["who","passwd","date","cal"],
+a:1,
+e:"The passwd command is used to change a user's password."
+},
+{
+unit:"Unit II - General Purpose Utilities",
+q:"Which command displays the currently logged-in users?",
+o:["who","pwd","bc","script"],
+a:0,
+e:"The who command displays information about logged-in users."
+},
+{
+unit:"Unit II - General Purpose Utilities",
+q:"Which command is used as a command-line calculator?",
+o:["mailx","bc","tty","uname"],
+a:1,
+e:"The bc command provides a command-line calculator."
+},
+
+/* UNIT III - FILE MANAGEMENT IN LINUX */
+
+{
+unit:"Unit III - File Management in Linux",
+q:"Which command displays the current working directory?",
+o:["cd","pwd","ls","mkdir"],
+a:1,
+e:"pwd stands for Present Working Directory."
+},
+{
+unit:"Unit III - File Management in Linux",
+q:"Which command is used to create a new directory?",
+o:["rmdir","mkdir","rm","mv"],
+a:1,
+e:"mkdir creates a new directory."
+},
+{
+unit:"Unit III - File Management in Linux",
+q:"Which command lists files and directories?",
+o:["ls","pwd","cat","touch"],
+a:0,
+e:"The ls command lists directory contents."
+},
+{
+unit:"Unit III - File Management in Linux",
+q:"Which command is used to copy files?",
+o:["mv","rm","cp","cat"],
+a:2,
+e:"The cp command copies files from one location to another."
+},
+{
+unit:"Unit III - File Management in Linux",
+q:"Which command changes file permissions?",
+o:["chown","chmod","chgrp","ls"],
+a:1,
+e:"chmod is used to change file and directory permissions."
+},
+{
+unit:"Unit III - File Management in Linux",
+q:"Which command counts lines, words and characters in a file?",
+o:["wc","cmp","comm","od"],
+a:0,
+e:"The wc command counts lines, words and bytes or characters in input."
+},
+
+/* UNIT IV - THE vi EDITOR AND SHELL */
+
+{
+unit:"Unit IV - The vi Editor and Shell",
+q:"Which command opens a file in the vi editor?",
+o:["vi filename","ls filename","pwd filename","date filename"],
+a:0,
+e:"The vi filename command opens a file in the vi editor."
+},
+{
+unit:"Unit IV - The vi Editor and Shell",
+q:"Which key is used to enter Insert mode in vi?",
+o:["Esc","i","q","x"],
+a:1,
+e:"The i key enters Insert mode in vi."
+},
+{
+unit:"Unit IV - The vi Editor and Shell",
+q:"Which command saves a file and quits vi?",
+o:[":q",":w",":wq",":q!"],
+a:2,
+e:"The :wq command saves changes and quits vi."
+},
+{
+unit:"Unit IV - The vi Editor and Shell",
+q:"Which key moves the cursor one position to the left in vi?",
+o:["h","j","k","l"],
+a:0,
+e:"In vi, h moves left, j moves down, k moves up and l moves right."
+},
+{
+unit:"Unit IV - The vi Editor and Shell",
+q:"Which symbol is used for input redirection in Linux?",
+o:["|",">","<","&"],
+a:2,
+e:"The less-than symbol (<) redirects input from a file."
+},
+{
+unit:"Unit IV - The vi Editor and Shell",
+q:"Which symbol is used for a pipe in Linux?",
+o:["|","<",">",";"],
+a:0,
+e:"The pipe symbol (|) sends the output of one command as input to another."
+},
+
+/* UNIT V - FILTERS, REGULAR EXPRESSIONS AND SHELL PROGRAMMING */
+
+{
+unit:"Unit V - Filters and Shell Programming",
+q:"Which command displays the beginning of a file?",
+o:["tail","head","sort","uniq"],
+a:1,
+e:"The head command displays the beginning lines of a file."
+},
+{
+unit:"Unit V - Filters and Shell Programming",
+q:"Which command displays the end of a file?",
+o:["head","cut","tail","tr"],
+a:2,
+e:"The tail command displays the last lines of a file."
+},
+{
+unit:"Unit V - Filters and Shell Programming",
+q:"Which command searches for a pattern in a file?",
+o:["grep","sort","paste","pr"],
+a:0,
+e:"The grep command searches text for a specified pattern."
+},
+{
+unit:"Unit V - Filters and Shell Programming",
+q:"Which command sorts the lines of a file?",
+o:["uniq","sort","head","cut"],
+a:1,
+e:"The sort command arranges lines in a specified order."
+},
+{
+unit:"Unit V - Filters and Shell Programming",
+q:"Which command is used for translating characters?",
+o:["tr","wc","cat","tee"],
+a:0,
+e:"The tr command translates or deletes characters from standard input."
+},
+{
+unit:"Unit V - Filters and Shell Programming",
+q:"Which keyword is used for conditional execution in a shell script?",
+o:["while","for","if","read"],
+a:2,
+e:"The if statement is used to perform conditional execution in shell scripts."
+}
+
+];
+
+let current = 0;
+let selected = null;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+    selected = null;
+    answered = false;
+
+    const q = questions[current];
+
+    document.getElementById("unit").textContent = q.unit;
+    document.getElementById("counter").textContent =
+        "Question " + (current + 1) + " / " + questions.length;
+
+    document.getElementById("progressBar").style.width =
+        ((current + 1) / questions.length * 100) + "%";
+
+    document.getElementById("question").textContent =
+        (current + 1) + ". " + q.q;
+
+    document.getElementById("feedback").style.display = "none";
+    document.getElementById("checkBtn").disabled = false;
+    document.getElementById("nextBtn").disabled = true;
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.o.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = String.fromCharCode(65 + index) + ". " + option;
+
+        btn.onclick = function() {
+            if (answered) return;
+
+            selected = index;
+
+            document.querySelectorAll(".option").forEach(b => {
+                b.classList.remove("selected");
+            });
+
+            btn.classList.add("selected");
+        };
+
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer() {
+    if (selected === null) {
+        alert("Please select an option first!");
+        return;
+    }
+
+    if (answered) return;
+    answered = true;
+
+    const q = questions[current];
+    const buttons = document.querySelectorAll(".option");
+
+    buttons.forEach((btn, index) => {
+        btn.disabled = true;
+
+        if (index === q.a) {
+            btn.classList.add("correct");
+        }
+
+        if (index === selected && selected !== q.a) {
+            btn.classList.add("wrong");
+        }
+    });
+
+    const feedback = document.getElementById("feedback");
+    feedback.style.display = "block";
+
+    if (selected === q.a) {
+        score++;
+        feedback.style.background = "#d8f5df";
+        feedback.style.color = "#176b32";
+        feedback.innerHTML = "<b>Correct Answer! ✓</b><br>" + q.e;
+    } else {
+        feedback.style.background = "#ffe0e0";
+        feedback.style.color = "#9b2222";
+        feedback.innerHTML =
+            "<b>Incorrect Answer.</b><br>Correct answer: " +
+            q.o[q.a] + "<br>" + q.e;
+    }
+
+    document.getElementById("checkBtn").disabled = true;
+    document.getElementById("nextBtn").disabled = false;
+
+    if (current === questions.length - 1) {
+        document.getElementById("nextBtn").textContent = "Show Result";
+    }
+}
+
+function nextQuestion() {
+    if (!answered) return;
+
+    if (current < questions.length - 1) {
+        current++;
+        document.getElementById("nextBtn").textContent = "Next Question";
+        loadQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("score").textContent =
+        score + " / " + questions.length;
+
+    document.getElementById("message").textContent =
+        score >= 25 ? "Excellent work! 💗" :
+        score >= 15 ? "Good job! Keep practising." :
+        "Keep learning and try again!";
+}
+
+function restartQuiz() {
+    current = 0;
+    score = 0;
+    selected = null;
+
+    document.getElementById("quiz").style.display = "block";
+    document.getElementById("result").style.display = "none";
+
+    loadQuestion();
+}
+
+loadQuestion();
+
+</script>
+</body>
+</html>

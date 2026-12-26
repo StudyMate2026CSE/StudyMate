@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMate - Professional Communication MCQ</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #fff0f6;
+    color: #333;
+}
+
+.container {
+    max-width: 650px;
+    margin: 20px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #d63384;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #d63384;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.progress {
+    height: 10px;
+    background: #f8d7e6;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #e75494;
+    transition: 0.3s;
+}
+
+.question {
+    font-size: 19px;
+    font-weight: bold;
+    margin: 25px 0 18px;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 2px solid #f3c4d8;
+    border-radius: 10px;
+    background: white;
+    text-align: left;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #fff0f6;
+}
+
+.option.selected {
+    background: #fce0ec;
+    border-color: #d63384;
+}
+
+.option.correct {
+    background: #d8f5df;
+    border-color: #239447;
+}
+
+.option.wrong {
+    background: #ffe0e0;
+    border-color: #d93025;
+}
+
+button.action {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #d63384;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button.action:disabled {
+    background: #d9a6bd;
+    cursor: not-allowed;
+}
+
+#feedback {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 10px;
+    display: none;
+    line-height: 1.5;
+}
+
+#result {
+    text-align: center;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>StudyMate 💗</h1>
+    <p class="subtitle">Professional Communication - MCQ Test</p>
+
+    <div id="quiz">
+
+        <div class="info">
+            <span id="unit">Unit I</span>
+            <span id="counter">Question 1 / 30</span>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="question" id="question"></div>
+        <div id="options"></div>
+
+        <div id="feedback"></div>
+
+        <button class="action" id="checkBtn" onclick="checkAnswer()">
+            Check Answer
+        </button>
+
+        <button class="action" id="nextBtn" onclick="nextQuestion()" disabled>
+            Next Question
+        </button>
+
+    </div>
+
+    <div id="result">
+        <h2>Test Completed! 🎉</h2>
+        <h1 id="score"></h1>
+        <p id="message"></p>
+        <button class="action" onclick="restartQuiz()">Restart Test</button>
+    </div>
+
+</div>
+
+<script>
+
+const questions = [
+
+/* UNIT I - PROFESSIONAL COMMUNICATION: AN OVERVIEW */
+
+{
+unit:"Unit I - Professional Communication",
+q:"What is professional communication?",
+o:["Communication used only at home","Communication used in professional situations","Communication without a purpose","Communication through gestures only"],
+a:1,
+e:"Professional communication is the exchange of information in professional and workplace situations."
+},
+{
+unit:"Unit I - Professional Communication",
+q:"Which of the following is an important element of the communication process?",
+o:["Sender","Noise","Receiver","All of these"],
+a:3,
+e:"The communication process includes sender, message, channel, receiver and feedback. Noise may also affect communication."
+},
+{
+unit:"Unit I - Professional Communication",
+q:"How many Cs are included in the 7 Cs of professional communication?",
+o:["Five","Six","Seven","Eight"],
+a:2,
+e:"The 7 Cs are Clarity, Conciseness, Correctness, Coherence, Concreteness, Courtesy and Completeness."
+},
+{
+unit:"Unit I - Professional Communication",
+q:"Which type of communication takes place through spoken words?",
+o:["Written communication","Verbal oral communication","Non-verbal communication","Visual communication"],
+a:1,
+e:"Oral communication uses spoken words to exchange information."
+},
+{
+unit:"Unit I - Professional Communication",
+q:"Communication between people at the same organizational level is called:",
+o:["Vertical communication","Horizontal communication","External communication","Grapevine communication"],
+a:1,
+e:"Horizontal communication takes place between people at the same organizational level."
+},
+{
+unit:"Unit I - Professional Communication",
+q:"Which of the following is a technological barrier to communication?",
+o:["Poor network connection","Different languages","Lack of confidence","Fear of speaking"],
+a:0,
+e:"Technical problems such as poor network connection can interrupt communication."
+},
+
+/* UNIT II - LISTENING AND NOTE TAKING */
+
+{
+unit:"Unit II - Listening and Note Taking",
+q:"What is the main difference between hearing and listening?",
+o:["Both are exactly the same","Hearing is physical, while listening involves attention and understanding","Listening is always automatic","Hearing requires written notes"],
+a:1,
+e:"Hearing is the physical process of receiving sound, while listening involves attention and understanding."
+},
+{
+unit:"Unit II - Listening and Note Taking",
+q:"Which type of listening requires full attention and understanding?",
+o:["Passive listening","Active listening","Selective listening","Casual hearing"],
+a:1,
+e:"Active listening involves concentration, understanding and responding to the speaker."
+},
+{
+unit:"Unit II - Listening and Note Taking",
+q:"Which type of listening involves listening only to selected information?",
+o:["Active listening","Passive listening","Selective listening","Empathetic listening"],
+a:2,
+e:"Selective listening means focusing on particular information or parts of a message."
+},
+{
+unit:"Unit II - Listening and Note Taking",
+q:"What is the main purpose of note taking?",
+o:["To write every word","To record important information","To decorate a notebook","To avoid listening"],
+a:1,
+e:"Note taking helps record important points for future reference and revision."
+},
+{
+unit:"Unit II - Listening and Note Taking",
+q:"Which note-taking method uses headings, subheadings and points?",
+o:["Outline notes","Mind mapping","Flowchart","Paragraph writing"],
+a:0,
+e:"Outline notes organize information using headings, subheadings and supporting points."
+},
+{
+unit:"Unit II - Listening and Note Taking",
+q:"Which note-taking technique represents ideas around a central topic?",
+o:["Outline notes","Mind mapping","Formal letter","Circular"],
+a:1,
+e:"Mind mapping places the main topic at the centre and connects related ideas."
+},
+
+/* UNIT III - OFFICE DRAFTING */
+
+{
+unit:"Unit III - Office Drafting",
+q:"What is the main purpose of a notice?",
+o:["To entertain readers","To communicate important information","To tell a personal story","To advertise only products"],
+a:1,
+e:"A notice communicates important information to a specific group of people."
+},
+{
+unit:"Unit III - Office Drafting",
+q:"A circular is generally used to:",
+o:["Share information with many people","Write a personal diary","Prepare a resume","Record private thoughts"],
+a:0,
+e:"A circular communicates the same information or instructions to a group of people."
+},
+{
+unit:"Unit III - Office Drafting",
+q:"What is an agenda?",
+o:["A record of past events","A list of items to be discussed in a meeting","A job application","A complaint letter"],
+a:1,
+e:"An agenda is a list of topics planned for discussion during a meeting."
+},
+{
+unit:"Unit III - Office Drafting",
+q:"What are minutes of a meeting?",
+o:["A list of future holidays","An official record of meeting proceedings","A personal letter","A notice of admission"],
+a:1,
+e:"Minutes are the official written record of discussions and decisions made during a meeting."
+},
+{
+unit:"Unit III - Office Drafting",
+q:"Which document is generally prepared before a meeting?",
+o:["Minutes","Agenda","Daily report","Complaint letter"],
+a:1,
+e:"An agenda is prepared before a meeting to list the topics for discussion."
+},
+{
+unit:"Unit III - Office Drafting",
+q:"Which of the following is commonly included in a notice?",
+o:["Date and heading","Personal secrets","Unrelated stories","Only drawings"],
+a:0,
+e:"A notice generally includes a heading, date, subject and relevant details."
+},
+
+/* UNIT IV - WRITING SKILLS FOR PROFESSIONAL COMMUNICATION */
+
+{
+unit:"Unit IV - Writing Skills",
+q:"What is the main purpose of a resume or CV?",
+o:["To describe a holiday","To present qualifications and experience for a job","To report an accident","To invite people to a meeting"],
+a:1,
+e:"A resume or CV presents a person's education, skills, qualifications and experience."
+},
+{
+unit:"Unit IV - Writing Skills",
+q:"Which document is generally sent along with a resume when applying for a job?",
+o:["Complaint letter","Cover letter","Circular","Minutes"],
+a:1,
+e:"A cover letter introduces the applicant and explains the purpose of the job application."
+},
+{
+unit:"Unit IV - Writing Skills",
+q:"What does email etiquette mean?",
+o:["Rules for writing professional emails","Rules for drawing diagrams","Rules for speaking loudly","Rules for preparing charts"],
+a:0,
+e:"Email etiquette refers to appropriate and professional behaviour while writing emails."
+},
+{
+unit:"Unit IV - Writing Skills",
+q:"Which subject line is most appropriate for a professional email?",
+o:["Hello","Important!!!","Application for Leave","Read this now"],
+a:2,
+e:"A professional subject line should clearly describe the purpose of the email."
+},
+{
+unit:"Unit IV - Writing Skills",
+q:"What is the purpose of an enquiry letter?",
+o:["To ask for information","To report an accident","To announce a meeting","To apply for leave"],
+a:0,
+e:"An enquiry letter is written to request information about a product, service or matter."
+},
+{
+unit:"Unit IV - Writing Skills",
+q:"A complaint letter is written to:",
+o:["Express dissatisfaction about a problem","Invite a guest","Apply for a job","Prepare meeting minutes"],
+a:0,
+e:"A complaint letter explains a problem and requests suitable action or resolution."
+},
+
+/* UNIT V - REPORT WRITING */
+
+{
+unit:"Unit V - Report Writing",
+q:"What is the main purpose of report writing?",
+o:["To present information in an organized manner","To write poems","To tell jokes","To write informal messages"],
+a:0,
+e:"A report presents facts and information in a structured and organized manner."
+},
+{
+unit:"Unit V - Report Writing",
+q:"Which report is prepared to describe an accident?",
+o:["Daily report","Accident report","Progress report","Sales report"],
+a:1,
+e:"An accident report records details and facts related to an accident."
+},
+{
+unit:"Unit V - Report Writing",
+q:"What is the purpose of an investigation report?",
+o:["To record findings of an investigation","To invite people to a function","To apply for a job","To advertise a product"],
+a:0,
+e:"An investigation report presents the findings and relevant facts of an investigation."
+},
+{
+unit:"Unit V - Report Writing",
+q:"A daily report generally contains:",
+o:["Daily activities and progress","Only personal stories","A list of holidays","Only advertisements"],
+a:0,
+e:"A daily report records work completed, activities and progress during a day."
+},
+{
+unit:"Unit V - Report Writing",
+q:"Which quality is important in a technical report?",
+o:["Clarity and accuracy","Unnecessary repetition","Vague information","Informal slang"],
+a:0,
+e:"A technical report should communicate information clearly and accurately."
+},
+{
+unit:"Unit V - Report Writing",
+q:"Which of the following should be avoided in a formal report?",
+o:["Relevant facts","Clear headings","Unnecessary information","Accurate details"],
+a:2,
+e:"A formal report should be relevant, clear and focused on its purpose."
+}
+
+];
+
+let current = 0;
+let selected = null;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+    selected = null;
+    answered = false;
+
+    const q = questions[current];
+
+    document.getElementById("unit").textContent = q.unit;
+    document.getElementById("counter").textContent =
+        "Question " + (current + 1) + " / " + questions.length;
+
+    document.getElementById("progressBar").style.width =
+        ((current + 1) / questions.length * 100) + "%";
+
+    document.getElementById("question").textContent =
+        (current + 1) + ". " + q.q;
+
+    document.getElementById("feedback").style.display = "none";
+    document.getElementById("checkBtn").disabled = false;
+    document.getElementById("nextBtn").disabled = true;
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.o.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = String.fromCharCode(65 + index) + ". " + option;
+
+        btn.onclick = function() {
+            if (answered) return;
+
+            selected = index;
+
+            document.querySelectorAll(".option").forEach(b => {
+                b.classList.remove("selected");
+            });
+
+            btn.classList.add("selected");
+        };
+
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer() {
+    if (selected === null) {
+        alert("Please select an option first!");
+        return;
+    }
+
+    if (answered) return;
+    answered = true;
+
+    const q = questions[current];
+    const buttons = document.querySelectorAll(".option");
+
+    buttons.forEach((btn, index) => {
+        btn.disabled = true;
+
+        if (index === q.a) {
+            btn.classList.add("correct");
+        }
+
+        if (index === selected && selected !== q.a) {
+            btn.classList.add("wrong");
+        }
+    });
+
+    const feedback = document.getElementById("feedback");
+    feedback.style.display = "block";
+
+    if (selected === q.a) {
+        score++;
+        feedback.style.background = "#d8f5df";
+        feedback.style.color = "#176b32";
+        feedback.innerHTML = "<b>Correct Answer! ✓</b><br>" + q.e;
+    } else {
+        feedback.style.background = "#ffe0e0";
+        feedback.style.color = "#9b2222";
+        feedback.innerHTML =
+            "<b>Incorrect Answer.</b><br>Correct answer: " +
+            q.o[q.a] + "<br>" + q.e;
+    }
+
+    document.getElementById("checkBtn").disabled = true;
+    document.getElementById("nextBtn").disabled = false;
+
+    if (current === questions.length - 1) {
+        document.getElementById("nextBtn").textContent = "Show Result";
+    }
+}
+
+function nextQuestion() {
+    if (!answered) return;
+
+    if (current < questions.length - 1) {
+        current++;
+        document.getElementById("nextBtn").textContent = "Next Question";
+        loadQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("score").textContent =
+        score + " / " + questions.length;
+
+    document.getElementById("message").textContent =
+        score >= 25 ? "Excellent work! 💗" :
+        score >= 15 ? "Good job! Keep practising." :
+        "Keep learning and try again!";
+}
+
+function restartQuiz() {
+    current = 0;
+    score = 0;
+    selected = null;
+
+    document.getElementById("quiz").style.display = "block";
+    document.getElementById("result").style.display = "none";
+
+    loadQuestion();
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
